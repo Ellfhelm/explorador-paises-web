@@ -1,5 +1,4 @@
-const API_URL = 'https://api.allorigins.win/raw?url=' + encodeURIComponent('https://restcountries.com/v3.1/all?fields=name,capital,region,population,flags');
-const countriesGrid = document.getElementById('countries-grid');
+const API_URL = 'https://restcountries.com/v3.1/independent?status=true&fields=name,capital,region,population,flags';const countriesGrid = document.getElementById('countries-grid');
 const summaryTableBody = document.getElementById('summary-table-body');
 const apiStatus = document.getElementById('api-status');
 
