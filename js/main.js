@@ -32,6 +32,11 @@ async function fetchCountries() {
 
     const data = await response.json();
 
+    if (!Array.isArray(data)) {
+      console.error('Respuesta inesperada de la API:', data);
+      throw new Error('La API no devolvió una lista de países.');
+    }
+
     allCountries = data.sort((a, b) =>
       a.name.common.localeCompare(b.name.common, 'es')
     );
