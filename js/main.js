@@ -1,4 +1,5 @@
-const API_URL = 'https://restcountries.com/v3.1/independent?status=true&fields=name,capital,region,population,flags';const countriesGrid = document.getElementById('countries-grid');
+const API_URL = '/api/countries';
+const countriesGrid = document.getElementById('countries-grid');
 const summaryTableBody = document.getElementById('summary-table-body');
 const apiStatus = document.getElementById('api-status');
 
@@ -142,7 +143,7 @@ btnFontDec.addEventListener('click', () => {
   }
 });
 
-// Indicador de sección activa en la navegación
+
 navLinks.forEach((link) => {
   link.addEventListener('click', () => {
     navLinks.forEach((item) => item.classList.remove('active'));
