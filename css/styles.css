@@ -1,6 +1,4 @@
-/* =========================================
-   1. VARIABLES CSS (:root) Y TEMA OSCURO
-   ========================================= */
+
 :root {
   /* Paleta cromática */
   --color-primary: #2563eb;
@@ -14,11 +12,11 @@
   --color-success: #16a34a;
   --color-error: #dc2626;
 
-  /* Tipografías */
+
   --font-heading: 'Montserrat', sans-serif;
   --font-body: 'Open Sans', sans-serif;
 
-  /* Espaciados y bordes */
+
   --space-xs: 0.5rem;   /* 8px */
   --space-sm: 1rem;     /* 16px */
   --space-md: 1.5rem;   /* 24px */
@@ -40,9 +38,7 @@ body.dark-theme {
   --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.45);
 }
 
-/* =========================================
-   2. RESET Y ESTILOS GENERALES (MOBILE-FIRST)
-   ========================================= */
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -79,7 +75,6 @@ img {
   display: block;
 }
 
-/* Tamaño táctil mínimo 48x48px en elementos interactivos */
 button,
 input,
 select,
@@ -108,9 +103,7 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-/* =========================================
-   3. HEADER Y NAVEGACIÓN
-   ========================================= */
+
 .site-header {
   background-color: var(--color-primary);
   color: #ffffff;
@@ -189,9 +182,7 @@ a:focus-visible {
   border-bottom-color: var(--color-accent);
 }
 
-/* =========================================
-   4. CONTENIDO PRINCIPAL (CSS GRID)
-   ========================================= */
+
 .main-layout {
   width: 100%;
   max-width: 1200px;
@@ -246,9 +237,7 @@ a:focus-visible {
   color: var(--color-primary);
 }
 
-/* =========================================
-   5. FILTROS Y TARJETAS DE PAÍSES
-   ========================================= */
+
 .filters-bar {
   display: grid;
   grid-template-columns: 1fr;
@@ -343,9 +332,7 @@ textarea {
   gap: 0.35rem;
 }
 
-/* =========================================
-   6. TABLA RESPONSIVE
-   ========================================= */
+
 .table-wrapper {
   overflow-x: auto;
 }
@@ -375,9 +362,7 @@ textarea {
   font-family: var(--font-heading);
 }
 
-/* =========================================
-   7. FORMULARIO Y VALIDACIÓN EN TIEMPO REAL
-   ========================================= */
+
 .suggestion-form {
   display: grid;
   grid-template-columns: 1fr;
@@ -409,9 +394,7 @@ textarea {
 .form-feedback.is-success { color: var(--color-success); }
 .form-feedback.is-error { color: var(--color-error); }
 
-/* =========================================
-   8. FOOTER
-   ========================================= */
+
 .site-footer {
   background-color: var(--color-surface);
   border-top: 1px solid var(--color-border);
@@ -426,9 +409,7 @@ textarea {
   font-weight: 600;
 }
 
-/* =========================================
-   9. MEDIA QUERIES (TABLET Y ESCRITORIO)
-   ========================================= */
+
 @media (min-width: 640px) {
   .site-header {
     flex-direction: row;
