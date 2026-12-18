@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MundoExplorer | Explorador Interactivo de Países</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-brand">
+      <img src="assets/logo.svg" alt="Logotipo de MundoExplorer" class="brand-logo" width="44" height="44">
+      <div>
+        <h1>MundoExplorer</h1>
+        <p class="subtitle">Descubre países, capitales y datos del mundo en tiempo real</p>
+      </div>
+    </div>
+
+    <div class="accessibility-controls" aria-label="Controles de accesibilidad y vista">
+      <button type="button" id="btn-theme" class="btn-icon" aria-pressed="false" title="Cambiar entre modo claro y oscuro">
+        🌙 Modo oscuro
+      </button>
+      <button type="button" id="btn-font-dec" class="btn-icon" aria-label="Reducir tamaño de texto" title="Reducir texto">
+        A-
+      </button>
+      <button type="button" id="btn-font-inc" class="btn-icon" aria-label="Aumentar tamaño de texto" title="Aumentar texto">
+        A+
+      </button>
+    </div>
+  </header>
+
+  <nav class="main-nav" aria-label="Navegación principal">
+    <ul class="nav-list">
+      <li><a href="#explorador" class="nav-link active">Explorador</a></li>
+      <li><a href="#resumen" class="nav-link">Tabla Resumen</a></li>
+      <li><a href="#sugerencias" class="nav-link">Sugerir País</a></li>
+    </ul>
+  </nav>
+
+  <main class="main-layout">
+    <section id="explorador" class="panel-section" aria-labelledby="titulo-explorador">
+      <div class="section-header">
+        <h2 id="titulo-explorador">Explorador de Países</h2>
+        <button type="button" id="btn-toggle-filters" class="btn-secondary" aria-expanded="true" aria-controls="filters-panel">
+          Ocultar filtros
+        </button>
+      </div>
+
+      <p class="section-desc">
+        Consulta información actualizada de la API pública REST Countries. Filtra por nombre o región en tiempo real sin recargar la página.
+      </p>
+
+      <div id="filters-panel" class="filters-bar">
+        <div class="filter-group">
+          <label for="search-input">Buscar país por nombre</label>
+          <input type="search" id="search-input" placeholder="Ej. Spain, Japan, Mexico..." autocomplete="off">
+        </div>
+
+        <div class="filter-group">
+          <label for="region-select">Filtrar por región</label>
+          <select id="region-select">
+            <option value="all">Todas las regiones</option>
+            <option value="Europe">Europa</option>
+            <option value="Americas">América</option>
+            <option value="Asia">Asia</option>
+            <option value="Africa">África</option>
+            <option value="Oceania">Oceanía</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="api-status" class="status-message" role="status" aria-live="polite">
+        Cargando países desde la API...
+      </div>
+
+      <div id="countries-grid" class="countries-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="resumen" class="panel-section" aria-labelledby="titulo-resumen">
+      <h2 id="titulo-resumen">Tabla Comparativa Rápida</h2>
+      <p class="section-desc">
+        Muestra de referencia de los países visibles actualmente según tus filtros.
+      </p>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <caption>Datos clave de población y capital</caption>
+          <thead>
+            <tr>
+              <th scope="col">País</th>
+              <th scope="col">Capital</th>
+              <th scope="col">Región</th>
+              <th scope="col">Población</th>
+            </tr>
+          </thead>
+          <tbody id="summary-table-body">
+            <tr>
+              <td colspan="4">Esperando datos de la API...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sugerencias" class="panel-section" aria-labelledby="titulo-form">
+      <h2 id="titulo-form">Enviar Sugerencia o Corrección</h2>
+      <p class="section-desc">
+        ¿Falta algún dato o quieres recomendar un país destacado? Completa el formulario.
+      </p>
+
+      <form id="suggestion-form" class="suggestion-form" novalidate>
+        <div class="form-group">
+          <label for="user-name">Tu nombre *</label>
+          <input type="text" id="user-name" name="userName" required minlength="2" placeholder="Ej. Ana García">
+          <span class="field-hint">Mínimo 2 caracteres.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="user-email">Correo electrónico *</label>
+          <input type="email" id="user-email" name="userEmail" required placeholder="ejemplo@correo.com">
+          <span class="field-hint">Introduce un correo válido.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="suggestion-type">Tipo de mensaje *</label>
+          <select id="suggestion-type" name="suggestionType" required>
+            <option value="">Selecciona una opción...</option>
+            <option value="dato">Corrección de dato</option>
+            <option value="destacado">Proponer país destacado</option>
+            <option value="mejora">Sugerencia de mejora web</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="user-message">Comentario *</label>
+          <textarea id="user-message" name="userMessage" rows="3" required minlength="10" placeholder="Describe tu sugerencia..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Enviar sugerencia</button>
+        <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 MundoExplorer · Proyecto Endterm M04 · Datos vía <a href="https://restcountries.com/" target="_blank" rel="noopener noreferrer">REST Countries API</a></p>
+  </footer>
+</body>
+</html>
